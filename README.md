@@ -17,7 +17,7 @@ Then go to `http://localhost:8000` and open the file.
 
 | Source | How it works |
 | --- | --- |
-| **Tab audio**  | Share a appplication tab and tick "Share tab audio". |
+| **Tab audio**  | Share an application tab and tick "Share tab audio". |
 | **Audio file** | Pick a file, or drop one on the page. The whole file is analyzed to find the tempo. |
 | **Microphone** | Listens to the room. The tempo appears after about 8 seconds. |
 
