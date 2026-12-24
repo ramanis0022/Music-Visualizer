@@ -30,7 +30,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* The visualizer: canvas that fills the window behind the controls. */
+        /* the visualizer- canvas that fills the window underneath the controls. */
         body>canvas {
             position: fixed;
             inset: 0;
@@ -39,12 +39,12 @@
             display: block;
         }
 
-        /* Hides the raw template until Vue has loaded. */
+        /* Hides the blank template until Vue has loaded. */
         [v-cloak] {
-            display: none;
+            display: none; 
         }
 
-        /* Everything drawn on top of the visualizer. ignores the mouse, except on menu panels. */
+        /* The things drawn on top of the visualizer. ignores the mouse besides menu panels. */
         .ui {
             position: fixed;
             inset: 0;
@@ -53,7 +53,7 @@
             padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
         }
 
-        /* fades the controls and hides the cursor. */
+        /* fades the controls and hides the cursor after no activity */
         .ui.idle {
             opacity: 0;
         }
@@ -62,7 +62,7 @@
             cursor: none;
         }
 
-        /* The frosted glass used by every panel. */
+        /* frosted glass for the menus*/
         .glass {
             background: var(--glass);
             backdrop-filter: blur(24px) saturate(170%);
@@ -73,7 +73,7 @@
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 -1px 0 rgba(255, 255, 255, .05), 0 12px 40px rgba(0, 0, 0, .35);
         }
 
-        /* Top left: name and status message. */
+        /* Top left: name and status message */
         .top {
             position: absolute;
             left: 18px;
@@ -99,7 +99,7 @@
             border-radius: 999px;
         }
 
-        /* Top right: round spectrum, BPM and tempo buttons. */
+        /* Top right: round spectrum, BPM and tempo buttons */
         .meter {
             position: absolute;
             right: 18px;
@@ -154,7 +154,7 @@
             margin-top: 4px;
         }
 
-        /* Bottom left: main buttons, plus the visualizer menu when Select is open. */
+        /* Bottom left: main buttons and the visualizer menu when select is open. */
         .dock {
             position: absolute;
             left: max(18px, env(safe-area-inset-left));
@@ -312,7 +312,7 @@
             padding: 16px 18px;
         }
 
-        /* Move the Edit panel over when the menu makes the dock wider. */
+        /* move the edit panel over when menu makes the dock wider */
         .dock.open~.panel {
             left: 338px;
         }
@@ -340,7 +340,7 @@
             border-color: var(--edge);
         }
 
-        /* One slider row- label, reset button, value, and the slider below them. */
+        /* One slider row- label, reset button, value, and the slider below them */
         .ctl {
             display: flex;
             flex-wrap: wrap;
@@ -373,7 +373,7 @@
             line-height: 1;
         }
 
-        /* Palette editor- name, color boxes, and Duplicate/Delete. */
+        /* palette editor- name, color boxes, and duplicate/delete */
         .pal-edit {
             display: flex;
             flex-direction: column;
@@ -484,7 +484,7 @@
             margin-top: 4px;
         }
 
-        /* Palette swatches. */
+        /* Palette swatches */
         .sw {
             display: flex;
             gap: 8px;
@@ -503,7 +503,7 @@
             border-color: #fff;
         }
 
-        /* Default look for all buttons. "on" marks the active one. */
+        /* Default look for all buttons. "on" marks the active one */
         button {
             font: inherit;
             color: var(--fg);
@@ -540,7 +540,7 @@
             border-color: var(--edge);
         }
 
-        /* Full-screen message while a file is dragged over the page. */
+        /* Full-screen message while a file is dragged over the page */
         .drop {
             position: fixed;
             inset: 0;
@@ -554,7 +554,11 @@
         }
 
         /* ---------- Shuffle list ---------- */
-        /* .now = showing at the moment, .drag = being dragged, .over = drop target, .offr = skipped. */
+        /* 
+        .now = showing at the moment
+        .drag = being dragged, .over = drop target
+        .offr = skipped 
+        */
         .plist {
             list-style: none;
             padding: 0;
@@ -633,7 +637,7 @@
 </head>
 
 <body>
-    <!-- Vue fills in the {{ }} parts and connects the buttons to the values returned at the end of setup(). -->
+    <!-- Vue fills in the {{ }} parts and connects buttons to values returned at the end of setup(). -->
     <div id="app" v-cloak>
         <div class="ui" :class="{idle}">
             <div class="top">
@@ -647,7 +651,7 @@
                 <div class="tw"><button @click="scale(.5)" title="Halve tempo">½</button><button @click="scale(2)"
                         title="Double tempo">2×</button></div>
             </section>
-            <!-- Shuffle panel. Shuffling runs while this panel is open. -->
+            <!-- Shuffle panel. Shuffling runs while panel is open. -->
             <section class="shuf glass" v-if="shuffle">
                 <h3>Shuffle order</h3>
                 <ol class="plist">
@@ -702,7 +706,7 @@
                     </button>
                 </div>
             </nav>
-            <!-- Edit panel. The sliders are generated from the CONTROLS list in the script. -->
+            <!-- Edit panel - sliders from the CONTROLS list in the script. -->
             <section class="panel glass" v-if="editing" aria-label="Edit the visualizer">
                 <div class="panel-head">Edit<button @click="resetEdits">Reset all</button></div>
                 <h3>Palettes</h3>
@@ -747,7 +751,7 @@
         <input type="file" ref="pick" accept="audio/*" hidden @change="onPick">
     </div>
 
-    <!-- Vue = interface, D3 = round spectrum, Three.js = running the visuals on the graphics card. -->
+    <!-- Vue = interface, D3 = round spectrum, Three.js = running the visuals on the graphics card -->
     <script src="https://cdn.jsdelivr.net/npm/vue@3.5.17/dist/vue.global.prod.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
@@ -755,17 +759,17 @@
         // =====================================================================================
         //  HOW THIS FILE IS ORGANIZED
         //
-        //    VISUALS          the visuals themselves (start here to add one)
-        //    SHUFFLE_LIST     which visuals the Shuffle panel offers
-        //    CONTROLS         the sliders in the Edit panel
-        //    PALETTES         the built-in colors
+        //    VISUALS          the visuals (start here to add one)
+        //    SHUFFLE_LIST     which visuals the Shuffle panel has
+        //    CONTROLS         sliders in the Edit panel
+        //    PALETTES         built-in colors
         //    SHADER_START/END code shared by all visuals: helpers, and how the Edit settings are applied
         //    App              everything else: audio, tempo detection, shuffle, drawing
         //
-        //  WHAT HAPPENS EACH FRAME, in loop()
-        //    1. Measure the sound: loudness of each frequency range, and where we are in the beat.
-        //    2. Copy those numbers and the Edit settings into U, which every visual can read.
-        //    3. Draw the current visual, or a blend of two while switching.
+        //  WHAT HAPPENS EACH FRAME -> in loop()
+        //    1. Measure the sound: loudness of each frequency range, and where in beat.
+        //    2. Copy the numbers and the Edit settings into U -> every visual can read.
+        //    3. Draw current visual, or a blend two when switching.
         // =====================================================================================
         //  HOW TO ADD A VISUAL
         //
@@ -784,23 +788,23 @@
         //  2. Reload. It shows up in the Select menu, and every Edit setting works on it already.
         //  3. Optional: add its name to SHUFFLE_LIST to include it in Shuffle.
         //
-        //  The code is GLSL. It runs once for every pixel and returns that pixel's color.
-        //  Write decimals with a dot (2. not 2). If it doesn't compile, the app names the visual
-        //  and the browser console (F12) shows the line number, counted from the top of its code.
+        //  The code is GLSL. Runs once for every pixel and returns that pixel's color.
+        //  Write decimals with a dot (2. not 2). If it doesn't compile app names the visual,
+        //  the browser console (F12) shows the line number
         //
-        //  WHAT YOU CAN USE
+        //  WHAT TO USE
         //    uv                  pixel position: (0,0) is the center, y goes from -.5 to .5
-        //    time                moves forward with the music, faster at a higher tempo
-        //    beatTime            only moves forward on beats (use time+beatTime to surge on the beat)
+        //    time                moves forward with the music- higher tempo -> faster
+        //    beatTime            only moves forward on beats (use time+beatTime to pulse on beat)
         //    beat                0 to 1 pulse, 1 = right on the beat
         //    band(0.)..band(7.)  loudness of 8 frequency ranges, 0. = deepest bass, 7. = highest treble
-        //    volume, energy      overall loudness: right now, and averaged over a few seconds
-        //    flashing            1, or 0 when "Reduce flashing" is on (multiply sudden changes by it)
+        //    volume, energy      overall loudness: right now + averaged over a few seconds
+        //    flashing            1, or 0 when "Reduce flashing" is on (sudden changes)
         //
-        //    palette(x)          color from the chosen palette, repeats as x grows
+        //    palette(x)          color from the chosen palette
         //    ramp(a,b,x)         0 to 1 smoothly as x goes from a to b
         //    rotate(angle)       turn a position: uv*rotate(1.)
-        //    kaleido(uv,n)       mirror a position into n slices that slowly turn
+        //    kaleido(uv,n)       mirror into n slices
         //    noise(uv), fbm(uv)  smooth random, and a cloudier version
         //    hash(uv)            random 0 to 1 number per position
         //    box(uv,size), polygon(uv,sides,radius)   distance to a shape's edge, negative inside
@@ -808,7 +812,8 @@
         //    lineField(x)        distance to the nearest whole number (contour lines)
         //    sparkle(uv,scale)   small twinkling dots
         //
-        //  To add a color palette, see PALETTES. To add an Edit slider, see CONTROLS.
+        //  To add a color palette, see PALETTES.
+        //  To add an Edit slider, see CONTROLS.
         // =====================================================================================
         const VISUALS = [
             {
@@ -1229,6 +1234,7 @@
         ];
 
         // Visuals in the Shuffle panel, in their starting order. Names must match VISUALS.
+        //Right now serves as a favorite list
         const SHUFFLE_LIST = ["Soft Bloom", "Liquid Neon", "Smooth", "Globs", "Lotus", "Hazy", "Soft Kaliedo Rotate", "Inward Flower", "Mirror Bloom"];
 
         // Sliders in the Edit panel. "start" is the default, "show" formats the number next to the slider.
@@ -1266,9 +1272,11 @@
             ]
         }];
 
-        // Color palettes. The first one is the default. To add one, list 2 to 8 colors: { name: "My Palette", colors: ["#ff0000", "#0000ff"] }
-        // They blend from one to the next and loop back to the first. A dark color in the list adds contrast.
-        // The older ones use a wave per channel (red, green, blue) instead: a + b * cos(2π * (c * x + d)).
+        // Color palettes. 
+        // The first is the default.
+        // To add one, list 2 to 8 colors: { name: "My Palette", colors: ["#ff0000", "#0000ff"] }
+        // Colors blend from one to the next and loop back to the first. Dark color in group adds contrast
+        // old ones use a wave per channel (red, green, blue) instead: a + b * cos(2π * (c * x + d)), try newer -> smoother
         const PALETTES = [{
             name: "Original",
             a: [.5, .5, .5],
@@ -1312,6 +1320,7 @@
             c: [1, 1, 1],
             d: [0, 0, 0]
         },
+        //bad names but chosen before color shift...
             { name: "Synthwave", colors: ["#1a0638", "#7b1fa2", "#ff2e88", "#ff9e4f", "#2de2e6"] },
             { name: "Aurora", colors: ["#03121f", "#00c896", "#7dffb2", "#4f7bff", "#8a3ffc"] },
             { name: "Ocean", colors: ["#021a33", "#0564a8", "#1fc8db", "#d5fff5"] },
@@ -1322,11 +1331,12 @@
             { name: "Forest", colors: ["#06170d", "#1f6b3a", "#8fc93a", "#e4d98a"] },
             { name: "Berry", colors: ["#1d0420", "#7a0f4f", "#e0356f", "#ffb199"] },
             { name: "Gold", colors: ["#140c02", "#8a5a14", "#f2b632", "#fff3c4"] }];
-        // Most colors a palette can have. If you raise it, also raise colors[8] in SHADER_START.
+        //  Max colors a palette can have
+        // if raised it, also raise colors[8] in SHADER_START.
         const MAX_COLORS = 8;
         const hexToRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
         const rgbToHex = c => "#" + c.map(x => Math.round(255 * Math.min(1, Math.max(0, x))).toString(16).padStart(2, "0")).join("");
-        // a palette's colors as hex codes (wave palettes are sampled at 6 points)
+        // palette's colors as hex codes (wave palettes are sampled at 6 points)
         const paletteColors = P => P.colors || [0, 1, 2, 3, 4, 5].map(n => rgbToHex(P.a.map((a, i) => a + P.b[i] * Math.cos(6.2831 * (P.c[i] * n / 6 + P.d[i])))));
         // CSS gradient for the swatch button
         const paletteCss = P => {
@@ -1393,7 +1403,7 @@ void main(){
 }`;
 
         // ---------- App ----------
-        // ref() and reactive() values update the page when they change. Everything the HTML uses is in the return at the bottom.
+        // ref() and reactive() values update the page when they change, everything the HTML uses is in the return at the bottom.
         Vue.createApp({
             setup() {
                 const {
@@ -1422,7 +1432,7 @@ void main(){
                 const set = reactive({ ...defaults, hue: look[1] });
                 for (const id in defaults) if (Number.isFinite(look[3]?.[id])) set[id] = look[3][id];
 
-                // palettes made by the user: [{id, name, colors}]
+                // palettes made by user: [{id, name, colors}]
                 const isHex = c => /^#[0-9a-f]{6}$/i.test(c);
                 const mine = ref((JSON.parse(localStorage.getItem("ks-palettes") || "null") || [])
                     .filter(P => P && P.id && Array.isArray(P.colors) && P.colors.length >= 2 && P.colors.length <= MAX_COLORS && P.colors.every(isHex)));
@@ -1483,7 +1493,7 @@ void main(){
                     pick = ref(null);
 
                 // ---------- Three.js ----------
-                // A visual is a flat rectangle covering the screen, colored pixel by pixel by its shader.
+                // A visual is a flat rectangle covering the screen, colored pixel by pixel by shader
                 const renderer = new THREE.WebGLRenderer({
                     antialias: false,
                     powerPreference: "high-performance"
@@ -1516,7 +1526,8 @@ void main(){
                     mirror: num(),
                     pixelate: num()
                 };
-                // One scene with one rectangle. Switching visuals just swaps the rectangle's material.
+                // scene with one rectangle 
+                // Switching visuals swaps rectangle's material
                 const bgScene = new THREE.Scene(),
                     bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
                 const mats = VISUALS.map((x, i) => new THREE.ShaderMaterial({
@@ -1529,7 +1540,7 @@ void main(){
                 const bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mats[vis.value]);
                 bg.frustumCulled = false;
                 bgScene.add(bg);
-                // pr = drawing resolution. loop() lowers it if the device is too slow.
+                // pr = drawing resolution. loop() lowers it if device is slow.
                 let pr = Math.min(devicePixelRatio || 1, 1.5);
 
                 function resize() {
@@ -1539,7 +1550,7 @@ void main(){
                 }
                 addEventListener("resize", resize);
                 resize();
-                // send the chosen palette to the shaders
+                // send chosen palette to shaders
                 const applyPal = () => {
                     const P = currentPal();
                     U.colorCount.value = P.colors ? P.colors.length : 0;
@@ -1547,14 +1558,14 @@ void main(){
                     else for (const x of "abcd") U["p" + x].value.set(...P[x]);
                 };
                 applyPal();
-                // save palettes and settings whenever they change
+                // save palettes and settings whenever there is a change
                 watch(mine, () => localStorage.setItem("ks-palettes", JSON.stringify(mine.value)), { deep: true });
                 if (mine.value.length) localStorage.setItem("ks-palettes", JSON.stringify(mine.value));
                 watch([pal, calm, set, mine], () => {
                     applyPal();
                     localStorage.setItem("ks-look", JSON.stringify([pal.value, set.hue, calm.value, set]));
                 }, { deep: true });
-                // if a shader fails to compile on this GPU, say so instead of showing a black screen
+                // if a shader fails to compile on user GPU, error message instead of black screen
                 renderer.debug.onShaderError = (g, prog, vs, fs) => {
                     const n = names[+/VISUAL (\d+)/.exec(g.getShaderSource(fs))?.[1]] || "crossfade";
                     status.value = "A shader failed to compile (" + n + "). Try another visual.";
@@ -1562,7 +1573,8 @@ void main(){
                 };
 
                 // ---------- Tempo detection ----------
-                // A beat shows up as a sudden rise in loudness. The tempo is the spacing at which those rises repeat.
+                // A beatas a sudden rise in loudness
+                // Tempo is spacing between the calced rises
                 // measurements per second
                 const FR = 100;
 
@@ -1585,19 +1597,21 @@ void main(){
                     return f;
                 }
 
-                // Finds the tempo in a list of loudness rises. Returns the BPM and the time of the first beat in seconds.
+                // Finds the tempo in a list of loudness rises
+                // Returns the BPM and the time of the first beat in seconds
                 function estimate(f) {
                     const n = f.length,
                         lmin = Math.floor(FR * 60 / 190),
                         lmax = Math.ceil(FR * 60 / 70),
                         sc = [];
-                    // Compare the list with a copy of itself shifted by L. It matches best when L is one beat long (70 to 190 BPM).
+                    // Compare the list with a copy of itself shifted by L
+                    //  matches best when L is one beat long (70 to 190 BPM)
                     for (let L = lmin - 1; L <= lmax + 1; L++) {
                         let s = 0;
                         for (let i = 0; i + L < n; i++) s += f[i] * f[i + L];
                         sc[L] = s / (n - L);
                     }
-                    // Pick the best match, slightly favoring tempos near 120 to avoid half and double speed.
+                    // Pick the best match-  favoring tempos near 120 to avoid half and double speed (too slow or flashing)
                     let best = lmin,
                         bv = -1;
                     for (let L = lmin; L <= lmax; L++) {
@@ -1607,13 +1621,13 @@ void main(){
                             best = L;
                         }
                     }
-                    // Fit a curve through the best match and its neighbors for a more exact beat length.
+                    // Fit a curve through the best match and its neighbors for a more exact beat length
                     const a = sc[best - 1],
                         b = sc[best],
                         c = sc[best + 1],
                         den = a - 2 * b + c,
                         lag = best + (den ? .5 * (a - c) / den : 0);
-                    // Slide a grid of beats along the list to find where the first beat falls.
+                    // Slide a grid of beats along the list to find where the first beat falls
                     let bo = 0,
                         bs = -1;
                     for (let o = 0; o < lag; o += .5) {
@@ -1633,7 +1647,7 @@ void main(){
                 // ---------- Audio ----------
                 // ctx = audio system, an = analyser that measures frequencies, freq = its latest measurement (1024 values, 0-255)
                 // info = tempo and clock of a fully analysed file; null for live sound
-                // token changes with every new source, so a slow file analysis can tell it is outdated
+                // token changes with every new source so a slow file analysis can tell it is outdated
                 let ctx, an, freq, srcNode, stream, elSource, info = null,
                     token = 0;
                 const el = new Audio();
@@ -1646,7 +1660,7 @@ void main(){
                     return s / (to - from) / 255;
                 };
 
-                // Create the audio system on first use. Browsers only allow this after a click.
+                // Create the audio system on first use. Browsers only allow this after a click
                 function ensure() {
                     if (!ctx) {
                         ctx = new AudioContext();
@@ -1658,8 +1672,8 @@ void main(){
                     if (ctx.state === "suspended") ctx.resume();
                 }
 
-                // Shuffle's "BPM Change" mode: guess that a new song started when the tempo changes and stays changed.
-                // A new tempo must differ by 15 BPM and hold for 5 s, with at least 20 s between switches.
+                // Shuffle's "BPM Change" mode: new song when bpm changes and stays changed, wait in case misread of tempo
+                // New song tempo must differ by 15 BPM and hold for 5 s, with at least 20 s between switches
                 const BPM_SWITCH_THRESHOLD = 15;
                 const BPM_STABLE_MS = 5000;
                 const BPM_SWITCH_COOLDOWN = 20000;
@@ -1681,19 +1695,19 @@ void main(){
                         !Number.isFinite(detected) ||
                         detected < 70 || detected > 190) return;
 
-                    // Establish the first song's tempo without switching.
+                    // Establish the first song's tempo without switching
                     if (!lockedSongBpm) {
                         lockedSongBpm = detected;
                         return;
                     }
 
-                    // Ignore half/double-time detection mistakes.
+                    // Ignore half/double-time detection misread
                     if (Math.abs(detected * 2 - lockedSongBpm) < 6 ||
                         Math.abs(detected / 2 - lockedSongBpm) < 6) {
                         return;
                     }
 
-                    // If we return to the original tempo, cancel.
+                    // Return to the original tempo, cancel
                     if (Math.abs(detected - lockedSongBpm) <
                         BPM_SWITCH_THRESHOLD) {
                         pendingSongBpm = 0;
@@ -1701,7 +1715,7 @@ void main(){
                         return;
                     }
 
-                    // A new candidate must agree with previous readings.
+                    // New candidate must agree with previous readings
                     if (!pendingSongBpm ||
                         Math.abs(detected - pendingSongBpm) > 5) {
                         pendingSongBpm = detected;
@@ -1709,7 +1723,7 @@ void main(){
                         return;
                     }
 
-                    // Only switch after a sustained new tempo.
+                    // Switch only after a sustained new tempo
                     if (!tr && now - pendingSince >= BPM_STABLE_MS &&
                         now - lastBpmSwitch >= BPM_SWITCH_COOLDOWN) {
                         lockedSongBpm = pendingSongBpm;
@@ -1720,7 +1734,7 @@ void main(){
                     }
                 }
 
-                // Live tempo, for microphone and tab audio. ring holds the last 800 loudness rises and is overwritten in a circle.
+                // Live tempo, for microphone and tab audio. ring holds the last 800 loudness rises and is overwritten in a circle
                 const RING = 800,
                     ring = new Float32Array(RING);
                 // rp = next position in ring, cand = how many times in a row a different tempo was found
@@ -1744,7 +1758,7 @@ void main(){
                         for (let i = 0; i < RING; i++) o[i] = ring[(rp + i) % RING];
                         const e = estimate(o);
                         if (s > 0.015) checkSongBpm(e.bpm, now);
-                        // small differences are blended in; a big jump must be seen 3 times in a row
+                        // small differences are blended in- big jump must be seen 3 times in a row
                         if (!liveBpm) liveBpm = e.bpm;
                         else if (Math.abs(e.bpm - liveBpm) / liveBpm < .06) {
                             liveBpm += (e.bpm - liveBpm) * .3;
@@ -1756,7 +1770,7 @@ void main(){
                     }
                 }, 10);
 
-                // Disconnect the current source and forget its tempo.
+                // Disconnect the current source and forget tempo
                 function stop() {
                     if (srcNode) {
                         try {
@@ -1778,12 +1792,12 @@ void main(){
                     resetBpmSwitch();
                     ring.fill(0);
                 }
-                // Play an audio file and analyse all of it for an exact tempo. If that fails, the live detection takes over.
+                // Play an audio file and analyse all of it for an exact tempo. If that fails live detection takes over
                 async function playFile(file) {
                     stop();
                     ensure();
                     an.disconnect();
-                    // files must reach the speakers; live sources must not, or they would echo
+                    // files must reach the speakers; live sources must not, or echo
                     an.connect(ctx.destination);
                     el.src = URL.createObjectURL(file);
                     // a player can only be connected once, so keep the connection
@@ -1810,7 +1824,7 @@ void main(){
                         status.value = file.name + " · tempo detected live";
                     }
                 }
-                // Listen to the microphone or a shared tab. getStream asks the browser for permission.
+                // Listen to the microphone or a shared tab. getStream asks the browser for permission
                 async function useLive(getStream, name, msg, fail) {
                     try {
                         stop();
@@ -1833,7 +1847,7 @@ void main(){
                     }
                 }
 
-                // Called by the source buttons.
+                // Called by the source buttons
                 function choose(id) {
                     if (id === "file") pick.value.click();
                     else if (id === "mic") useLive(() => navigator.mediaDevices.getUserMedia({
@@ -1898,7 +1912,7 @@ void main(){
                     }
                 };
 
-                // Go to the next visual in the shuffle list, skipping the ones turned off.
+                // Go to the next visual in the shuffle list, skipping the ones turned off
                 function advance() {
                     const full = order.value.map(idxOf).filter(i => i >= 0),
                         list = full.filter(i => !off.value.includes(names[i]));
@@ -1963,7 +1977,7 @@ void main(){
                 const scale = x => mul = Math.min(4, Math.max(.25, mul * x));
 
                 // ---------- D3 radial spectrum ----------
-                // The round meter at the top right: 48 bars in a circle, and a ring that pulses with the beat.
+                // The round meter at the top right: 48 bars in a circle, and a ring that pulses with the beat
                 const NB = 48,
                     bands = new Float32Array(NB);
                 let gBars, ring2;
@@ -2017,8 +2031,8 @@ void main(){
                 }
 
                 // ---------- Crossfade: render both visuals to textures, blend on screen ----------
-                // ta/tb = pictures of the old and new visual, m = progress from 0 to 1.
-                // The new one spreads out from the center with a soft, uneven edge while both twist and ripple.
+                // ta/tb = pictures of the old and new visual, m = progress from 0 to 1
+                // New one spreads out from the center with a soft, uneven edge  both twist and ripple
                 const blendMat = new THREE.ShaderMaterial({
                     uniforms: {
                         ta: { value: null },
@@ -2070,7 +2084,7 @@ void main(){
                     }
                 }
 
-                // Draw the current visual. During a crossfade (tr), draw both off-screen and blend them.
+                // Draw the current visual. During a crossfade (tr), draw both off-screen and blend them
                 function renderMain(now) {
                     if (shuffle.value && mode.value === "timed" && !tr && now > shufNext) advance();
                     if (!tr) {
@@ -2126,7 +2140,7 @@ void main(){
                 const lv = new Float32Array(8),
                     pk = new Float32Array(8).fill(.15),
                     EDGES = [1, 3, 8, 20, 46, 93, 186, 372, 743];
-                // smoothing: follow rises quickly and falls slowly. "Reduce flashing" slows the rises.
+                // smoothing: follow rises quickly and falls slowly. "Reduce flashing" slows the rises
                 const sm = (c, t, dt) => c + (t - c) * (1 - Math.exp(-(t > c ? (calm.value ? 6 : 18) : 5) * dt));
 
                 // move a position at a given speed, or glide back to its start when the speed is 0
@@ -2203,7 +2217,7 @@ void main(){
                                 c2 = Math.max(a + 1, Math.round(2 * Math.pow(200, (i + 1) / NB)));
                             bands[i] = sm(bands[i], avg(freq, a, c2), dt);
                         }
-                    } else { // idle: gentle drift
+                    } else { // idle: slow drift
                         Fl += dt * 1.2 * set.speed;
                         vol = .12;
                         en = .3;
@@ -2243,7 +2257,7 @@ void main(){
                     requestAnimationFrame(loop);
                 }
 
-                // Runs once, when the page is ready.
+                // Runs once when the page is ready
                 onMounted(() => {
                     const s = d3.select(svg.value);
                     ring2 = s.append("circle").attr("class", "ring");
